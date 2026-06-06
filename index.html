@@ -292,11 +292,11 @@
                 y: snake[0].y + direction.y,
             };
 
-            // 穿墙
-            if (head.x < 0) head.x = TILE_COUNT - 1;
-            if (head.x >= TILE_COUNT) head.x = 0;
-            if (head.y < 0) head.y = TILE_COUNT - 1;
-            if (head.y >= TILE_COUNT) head.y = 0;
+            // 撞墙死亡
+            if (head.x < 0 || head.x >= TILE_COUNT || head.y < 0 || head.y >= TILE_COUNT) {
+                gameOver();
+                return;
+            }
 
             // 撞到自己
             if (snake.some(seg => seg.x === head.x && seg.y === head.y)) {
